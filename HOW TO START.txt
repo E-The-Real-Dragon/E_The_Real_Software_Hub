@@ -1,0 +1,22 @@
+E_The_Real Software Hub
+=======================
+
+This is the one program your son should download to install and test
+the public E_The_Real apps.
+
+1. Unzip this folder to Desktop.
+2. Double-click START.bat
+   - If Python is missing, it tries to install Python 3.12 with winget.
+   - Then a window opens.
+3. Click **Install Python** if START.bat could not.
+4. Click **Install ALL Python packages**.
+5. Click **Download / update ALL programs**.
+   Apps go to Desktop\E_The_Real_Software\
+6. Click **Run ALL tests**, or Test / Run on one row.
+
+Roblox Anti-AFK+ needs Roblox open in windowed or borderless mode.
+
+Chrome ConsoleCapture: after Download, open Chrome → chrome://extensions
+→ Developer mode → Load unpacked → pick the ConsoleCapture folder.
+
+Source: https://github.com/E-The-Real-Dragon/E_The_Real_Software_Hub

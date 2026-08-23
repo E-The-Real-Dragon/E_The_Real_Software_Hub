@@ -1,0 +1,219 @@
+{
+  "owner": "E-The-Real-Dragon",
+  "install_folder_name": "E_The_Real_Software",
+  "system": [
+    {
+      "id": "python",
+      "name": "Python 3",
+      "purpose": "Runs every E_The_Real Python program.",
+      "kind": "winget",
+      "winget_id": "Python.Python.3.12",
+      "check": "python"
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "purpose": "Optional. Used to update programs from GitHub. The hub can also download zip files without Git.",
+      "kind": "winget",
+      "winget_id": "Git.Git",
+      "check": "git"
+    },
+    {
+      "id": "scripts",
+      "name": "Allow local PowerShell scripts",
+      "purpose": "Lets this hub and Roblox Studio Transfer run .ps1 files on this PC only (CurrentUser RemoteSigned).",
+      "kind": "powershell",
+      "script": "Set-ExecutionPolicy -Scope CurrentUser RemoteSigned -Force"
+    }
+  ],
+  "packages": [
+    {
+      "pip": "opencv-python>=4.8.0",
+      "for": "Roblox Anti-AFK+ fishing-bar color detection"
+    },
+    {
+      "pip": "numpy>=1.24.0",
+      "for": "Roblox Anti-AFK+ image math used by OpenCV"
+    },
+    {
+      "pip": "mss>=9.0.0",
+      "for": "Roblox Anti-AFK+ fast screenshots of the Roblox window"
+    },
+    {
+      "pip": "pywin32>=306",
+      "for": "Roblox Anti-AFK+ / Minecraft Ban Tool window and input helpers"
+    },
+    {
+      "pip": "keyboard>=0.13.5",
+      "for": "Global hotkeys (Anti-AFK+ and Minecraft Ban Tool)"
+    },
+    {
+      "pip": "pygame>=2.5.0,<3",
+      "for": "LAN Games graphics, cards, and local multiplayer UI"
+    },
+    {
+      "pip": "customtkinter>=5.2.0",
+      "for": "Elizabeth Meal Planner modern Windows UI"
+    },
+    {
+      "pip": "requests>=2.31.0",
+      "for": "Elizabeth Meal Planner web lookups"
+    },
+    {
+      "pip": "beautifulsoup4>=4.12.0",
+      "for": "Elizabeth Meal Planner page parsing"
+    },
+    {
+      "pip": "pytest>=7.4.0",
+      "for": "Meal Planner automated tests"
+    },
+    {
+      "pip": "winrt-Windows.Globalization",
+      "for": "Image Text Search Windows OCR"
+    },
+    {
+      "pip": "winrt-Windows.Graphics.Imaging",
+      "for": "Image Text Search Windows OCR"
+    },
+    {
+      "pip": "winrt-Windows.Media.Ocr",
+      "for": "Image Text Search Windows OCR"
+    },
+    {
+      "pip": "winrt-Windows.Storage",
+      "for": "Image Text Search Windows OCR"
+    },
+    {
+      "pip": "winrt-runtime",
+      "for": "Image Text Search Windows OCR"
+    }
+  ],
+  "programs": [
+    {
+      "id": "anti-afk",
+      "name": "Roblox Anti-AFK+",
+      "purpose": "Keeps Roblox from going AFK (tiny camera twitch). Optional Ore Incremental fishing-bar clicker.",
+      "repo": "Roblox-Anti-AFK-Plus",
+      "folder": "Roblox-Anti-AFK-Plus",
+      "kind": "python",
+      "run": ["python", "main.py"],
+      "test": ["python", "main.py", "--smoke"],
+      "pip": ["opencv-python>=4.8.0", "numpy>=1.24.0", "mss>=9.0.0", "pywin32>=306", "keyboard>=0.13.5"],
+      "deps": [
+        "Python 3.10+",
+        "opencv-python — see the fishing bar",
+        "numpy — image numbers",
+        "mss — screenshot",
+        "pywin32 — Windows windows",
+        "keyboard — Ctrl+Shift hotkeys"
+      ]
+    },
+    {
+      "id": "lan-games",
+      "name": "E_The_Real LAN Games",
+      "purpose": "Household Checkers, UNO, and Cribbage over Wi-Fi.",
+      "repo": "E_The_Real_Lan_Games",
+      "folder": "E_The_Real_Lan_Games",
+      "kind": "python",
+      "run": ["python", "main.py"],
+      "test": ["python", "-c", "import pygame; print('pygame', pygame.version.ver)"],
+      "pip": ["pygame>=2.5.0,<3"],
+      "deps": ["Python 3", "pygame — game window, cards, clicks"]
+    },
+    {
+      "id": "video-gif",
+      "name": "Video to GIF",
+      "purpose": "Turn a short video clip into a Discord-sized GIF.",
+      "repo": "Video-to-GIF",
+      "folder": "Video-to-GIF",
+      "kind": "python",
+      "run": ["python", "main.py"],
+      "test": ["python", "-c", "import tkinter; print('tkinter ok')"],
+      "pip": [],
+      "deps": ["Python 3 with tkinter (normal Windows Python installer)"]
+    },
+    {
+      "id": "meal-planner",
+      "name": "Elizabeth Meal Planner",
+      "purpose": "Desktop meal and snack planner (diabetes, gastric bypass, alpha-gal, iron).",
+      "repo": "elizabeth-meal-planner",
+      "folder": "elizabeth-meal-planner",
+      "kind": "python",
+      "run": ["python", "main.py"],
+      "test": ["python", "-m", "pytest", "-q"],
+      "pip": ["customtkinter>=5.2.0", "requests>=2.31.0", "beautifulsoup4>=4.12.0", "pytest>=7.4.0"],
+      "deps": [
+        "customtkinter — window UI",
+        "requests — download pages",
+        "beautifulsoup4 — read pages",
+        "pytest — automated tests"
+      ]
+    },
+    {
+      "id": "image-text",
+      "name": "Image Text Search",
+      "purpose": "Find words inside images in a folder (Windows OCR).",
+      "repo": "ImageTextSearch",
+      "folder": "ImageTextSearch",
+      "kind": "python",
+      "run": ["python", "main.py"],
+      "test": ["python", "-c", "import winrt.windows.media.ocr as o; print('ocr ok')"],
+      "pip": [
+        "winrt-runtime",
+        "winrt-Windows.Globalization",
+        "winrt-Windows.Graphics.Imaging",
+        "winrt-Windows.Media.Ocr",
+        "winrt-Windows.Storage"
+      ],
+      "deps": ["Python 3", "winrt Windows OCR packages"]
+    },
+    {
+      "id": "wikishelf",
+      "name": "WikiShelf",
+      "purpose": "Offline wiki / site shelf (alpha). Stdlib Python app.",
+      "repo": "WikiShelf",
+      "folder": "WikiShelf",
+      "kind": "python",
+      "run": ["python", "main.py"],
+      "test": ["python", "-c", "import pathlib, json; print('stdlib ok')"],
+      "pip": [],
+      "deps": ["Python 3.10+ standard library only"]
+    },
+    {
+      "id": "mc-ban",
+      "name": "Minecraft Ban Tool",
+      "purpose": "Admin hotkey helper to paste batch bans. Not a Minecraft cheat.",
+      "repo": "minecraft-ban-tool",
+      "folder": "minecraft-ban-tool",
+      "kind": "python",
+      "run": ["python", "main.py"],
+      "test": ["python", "-c", "import keyboard; print('keyboard ok')"],
+      "pip": ["keyboard>=0.13.5", "pywin32>=306"],
+      "deps": ["Python 3", "keyboard — global hotkey"]
+    },
+    {
+      "id": "studio-transfer",
+      "name": "Roblox Studio Transfer",
+      "purpose": "Drop AI Lua into a Rojo place and open Roblox Studio.",
+      "repo": "Roblox-Studio-Transfer",
+      "folder": "Roblox-Studio-Transfer",
+      "kind": "powershell",
+      "run_bat": "Roblox-Studio-Transfer.bat",
+      "ps1": "Install-Rojo-Fix.ps1",
+      "test": null,
+      "pip": [],
+      "deps": ["PowerShell", "optional: Git, Node/Rojo via the Install-Rojo-Fix script"]
+    },
+    {
+      "id": "console-capture",
+      "name": "ConsoleCapture (Chrome)",
+      "purpose": "Record a Chrome tab console and save HTML/JSON. Load unpacked in Chrome.",
+      "repo": "ConsoleCapture",
+      "folder": "ConsoleCapture",
+      "kind": "chrome",
+      "test": null,
+      "pip": [],
+      "deps": ["Google Chrome", "no Python"]
+    }
+  ]
+}
