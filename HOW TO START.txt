@@ -6,8 +6,12 @@ the public E_The_Real apps.
 
 1. Unzip this folder to Desktop.
 2. Double-click START.bat
-   - If Python is missing, it tries to install Python 3.12 with winget.
-   - Then a window opens.
+   - Leave the black window open. Do not close it.
+   - If Python is missing, it downloads and installs Python 3.12.
+     That can take a few minutes. A real Python is required.
+     The empty "python" shortcut Windows already has is not Python,
+     and running it causes error 9020.
+   - Then the hub window opens.
 3. Click **Install Python** if START.bat could not.
 4. Click **Install ALL Python packages**.
 5. Click **Download / update ALL programs**.

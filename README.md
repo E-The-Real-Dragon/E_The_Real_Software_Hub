@@ -5,10 +5,14 @@ One Windows program your family can download so they can **install Python packag
 ## For my son (easy path)
 
 1. Open the [latest Release](https://github.com/E-The-Real-Dragon/E_The_Real_Software_Hub/releases/latest).
-2. Download **`E_The_Real_Software_Hub-v1.0.0.zip`**.
-3. Unzip it onto the **Desktop**.
-4. Double-click **`START.bat`**.
-   - If Python is missing, it tries to install **Python 3.12** with winget.
+2. Download **`E_The_Real_Software_Hub-v1.0.1.zip`**.
+3. Unzip it onto the **Desktop**. Do not run `START.bat` from inside the zip.
+4. Double-click **`START.bat`** and leave the black window open.
+   - If Python is missing, it installs **Python 3.12** from python.org.
+   - Windows puts an empty `python.exe` on PCs that do not have Python.
+     That shortcut is not usable. Running it shows error **9020**
+     ("The system cannot execute the specified program").
+     `START.bat` ignores it and installs a real Python.
 5. In the window, press the three numbered buttons in order:
    1. **Install ALL Python packages**
    2. **Download / update ALL programs**
